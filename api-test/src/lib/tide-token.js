@@ -1,17 +1,14 @@
-const moment = require('moment');
-const cryptoJs = require('crypto-js');
-const lodash = require('lodash');
-const uuid = require('uuid');
+import moment from 'moment';
+import cryptoJs from 'crypto-js';
+import lodash from 'lodash';
+import { v4 as uuidv4 } from 'uuid';
 
+// Global regexes: lodash.replace with a string pattern only replaces the first match.
 function base64StringToUrlEncode(base64String) {
-    return lodash.replace(lodash.replace(base64String, '\+', '-'), '/', '_').split('=')[0];
+    return lodash.replace(lodash.replace(base64String, /\+/g, '-'), /\//g, '_').split('=')[0];
 }
 
-function generateTideToken(secret, userId, companyId) {
-
-    const secret = pm.environment.get('tideJwtSecret');
-    const userId = pm.environment.get('userId');
-    const companyId = pm.environment.get('companyId');
+export function generateTideToken({ secret, userId, companyId }) {
 
     const dateTimeFormat = 'YYYY-MM-DDTHH:mm:ss.SSSSSSZ';
     const ttl = moment.utc().add(1, 'days');
@@ -37,7 +34,7 @@ function generateTideToken(secret, userId, companyId) {
         "companyId": "" + companyId,
         "credentialId": "" + companyId,
         "actionDetails": "{ \"consentId\": \"c68c886d-a7f7-41c6-95f7-0b99a0925dc3\" }", // Used only to test SCA flow
-        "requestId": uuid.v4(),
+        "requestId": uuidv4(),
         "iss": "tide",
         "version": 2
     }

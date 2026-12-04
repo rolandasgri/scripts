@@ -1,13 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { randomUUID } from 'node:crypto';
-import { cps } from './client.js';
 import { required, optional } from '../lib/env.js';
+import { callApi } from '../lib/http.js';
 
 // card-payment-svc: ChargebackController.updateStatusToPresented
 // PUT /api/v4/chargebacks/{transactionId}/presented
-const CONTENT_TYPE = 'application/vnd.tide.card-payment-svc.chargeback-presented+json;version=1';
-const path = (tid) => `/api/v4/chargebacks/${tid}/presented`;
-const headers = { 'Content-Type': CONTENT_TYPE };
 
 const payload = () => ({
   data: {
@@ -21,11 +17,19 @@ const payload = () => ({
 });
 
 describe('cps: PUT chargebacks/{tid}/presented', () => {
-  // MUTATES DATA: moves the chargeback identified by CPS_CHARGEBACK_TID to PRESENTED.
+
+  const ctx = {
+    baseUrlEnv: 'CPS_BASE_URL',
+    contentType: 'application/vnd.tide.card-payment-svc.chargeback-presented+json;version=1',
+    auth: 'TIDE',
+    userId: "12312313",       // required('TIDE_USER_ID'),
+    companyId: "22233344",    // required('TIDE_COMPANY_ID'),
+  };
+
   it('presented: returns 200 for an existing chargeback', async () => {
 
-    const tid = required('CPS_CHARGEBACK_TID');
-    const res = await cps.request('PUT', path(tid), { headers, body: payload() });
+    const tid = required('CPS_CHARGEBACK_TXN_ID');
+    const res = await callApi(ctx, 'PUT', `/api/v4/chargebacks/${tid}/presented`, { body: payload() });
 
     expect(res.status).toBe(200);
     expect(res.body.links.self).toBe(`/api/v4/chargebacks/${tid}/status`);
