@@ -10,6 +10,7 @@
   "scripts": {
     "test": "vitest",
     "test:cps": "vitest run src/cps",
-    "test:paa": "vitest run src/paa"
+    "test:paa": "vitest run src/paa",
+    "test:ppa": "vitest run src/ppa"
   }
 }

@@ -12,6 +12,7 @@ async function authorization(ctx) {
         secret: required('TIDE_JWT_SECRET'),
         userId: ctx.userId,
         companyId: ctx.companyId,
+        countryOfBusiness: ctx.countryOfBusiness,
       })}`;
     default:
       throw new Error(`Unknown auth type "${ctx.auth}"`);
@@ -33,7 +34,7 @@ function logMessage(title, headerEntries, bodyText) {
   console.log([title, ...headerLines, '', prettyBody(bodyText), ''].join('\n'));
 }
 
-// ctx describes one service: { baseUrlEnv: 'CPS_BASE_URL', auth: 'TIDE', userId, companyId, contentType? }
+// ctx describes one service: { baseUrlEnv: 'CPS_BASE_URL', auth: 'TIDE', userId, companyId, countryOfBusiness?, contentType? }
 // Headers are built here, so test calls only pass method, path and body.
 // Returns { status, headers, body }; body is parsed JSON when possible.
 export async function callApi(ctx, method, path, { body } = {}) {

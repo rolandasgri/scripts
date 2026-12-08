@@ -8,7 +8,7 @@ function base64StringToUrlEncode(base64String) {
     return lodash.replace(lodash.replace(base64String, /\+/g, '-'), /\//g, '_').split('=')[0];
 }
 
-export function generateTideToken({ secret, userId, companyId }) {
+export function generateTideToken({ secret, userId, companyId, countryOfBusiness }) {
 
     const dateTimeFormat = 'YYYY-MM-DDTHH:mm:ss.SSSSSSZ';
     const ttl = moment.utc().add(1, 'days');
@@ -38,6 +38,9 @@ export function generateTideToken({ secret, userId, companyId }) {
         "iss": "tide",
         "version": 2
     }
+
+    // Optional: only services that read the country of business from the token need it (e.g. ppa /api/ping)
+    if (countryOfBusiness) tokenPayload.countryOfBusiness = countryOfBusiness;
 
     const tokenPayloadAsString = JSON.stringify(tokenPayload);
     const tokenToSign = "eyJhbGciOiJIUzI1NiJ9." + base64StringToUrlEncode(btoa(tokenPayloadAsString));
