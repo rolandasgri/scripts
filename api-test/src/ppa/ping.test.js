@@ -26,4 +26,17 @@ describe('ppa: GET /api/ping', () => {
     expect(res.body.links.self).toBe('/api/ping');
   });
 
+  it('createIntake: returns 200 when Paymentology responds to the create dispute intake', async () => {
+
+    const res = await callApi(ctx, 'POST', '/api/disputes/intake');
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toBeDefined();
+    expect(res.body.links.self).toBe('/api/ping');
+
+    console.log("dispute intake answer", JSON.stringify(res.body.data));
+  });
+
+
+
 });

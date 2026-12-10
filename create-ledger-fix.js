@@ -6,7 +6,7 @@
 
 
 //to get payloads, select from ledger inbox:
-// select '["' || id || '",' || payload || '],' from tide_inbox ti 
+// select '["' || id || '",' || payload || '],' from tide_inbox ti where creation_date_time <= now() - interval '1 hour'
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////   NB !!!! when creating manual fixes for deletion from tide_inbox, 
@@ -16,15 +16,7 @@
 
 const payloads = [
 
-
-// initiation
- ["761632859","{\"accountId\":\"46826c53-5abf-4f95-889f-6c0416f3178b\",\"externalTransactionTrackingId\":\"26111814270925608\",\"transactionReference\":\"26111814270925608\",\"creditDebitIndicator\":\"DEBIT\",\"status\":\"DECLINED\",\"bookingDateTime\":\"2026-11-18T14:27:10.000Z\",\"valueDateTime\":\"2026-11-18T14:27:10.000Z\",\"amount\":{\"amount\":6303,\"currency\":\"GBP\",\"currencyExponent\":2},\"proprietaryBankTransactionCode\":{\"code\":\"CARD_TRANSACTION\",\"issuer\":\"TIDE\"},\"sequenceNumber\":1,\"localInstrument\":\"MASTERCARD\",\"merchantDetails\":{\"merchantName\":\"HOME BARGAINS          HOLYHEAD\",\"merchantCategoryCode\":\"5399\",\"merchantIdentifier\":\"15909-33173915-UNKNOWN\",\"merchantCountry\":\"GB\"},\"cardInstrument\":{\"authorisationType\":\"CONTACTLESS_DEVICE\",\"identification\":\"559908******7025\",\"cardId\":\"4897e7b7-c4e7-406f-8165-fdbfcda9cdcb\"},\"supplementaryData\":{\"statusReason\":\"EXTERNAL_ENDPOINT_NOT_REACHABLE\",\"issuerInstitution\":\"CB\",\"additionalData\":{\"referencedEntity\":{\"type\":\"CPS_TRANSACTION\",\"id\":\"406ae719-0c50-4c3a-8bac-e63862f7e139\"},\"topUpStatus\":\"NOT_INITIATED\",\"linkedTransactionIds\":[\"406ae719-0c50-4c3a-8bac-e63862f7e139\"],\"provider\":\"EPS\"},\"feeAmount\":{\"amount\":0,\"currency\":\"GBP\",\"currencyExponent\":2},\"initiationInfo\":{\"userId\":\"5eeaaf05-6468-406a-aaaf-056468a06a2b\",\"performedOn\":\"2026-11-18T14:27:10.000Z\"}},\"maxNegativeBalanceAmount\":{\"amount\":10000000000,\"currency\":\"GBP\",\"currencyExponent\":2},\"payloadType\":\"application/vnd.tide.process-transaction.v1.0\"}"],
-
-
-// initiation
- ["763474872","{\"accountId\":\"f34e7a62-6ef7-4729-a475-c26dc6e4986b\",\"externalTransactionTrackingId\":\"2611201521502039\",\"transactionReference\":\"2611201521502039\",\"creditDebitIndicator\":\"DEBIT\",\"status\":\"DECLINED\",\"bookingDateTime\":\"2026-11-20T15:21:51.000Z\",\"valueDateTime\":\"2026-11-20T15:21:51.000Z\",\"amount\":{\"amount\":6565,\"currency\":\"GBP\",\"currencyExponent\":2},\"proprietaryBankTransactionCode\":{\"code\":\"CARD_TRANSACTION\",\"issuer\":\"TIDE\"},\"sequenceNumber\":1,\"localInstrument\":\"MASTERCARD\",\"merchantDetails\":{\"merchantName\":\"MFG WEDNESBURY         WEDNESBURY\",\"merchantCategoryCode\":\"5541\",\"merchantIdentifier\":\"15804-21715064-UNKNOWN\",\"merchantCountry\":\"GB\"},\"cardInstrument\":{\"authorisationType\":\"CHIP\",\"identification\":\"559908******5586\",\"cardId\":\"6d8fb4b3-315f-46b5-9a23-f5049c2775d1\"},\"supplementaryData\":{\"statusReason\":\"EXTERNAL_ENDPOINT_NOT_REACHABLE\",\"issuerInstitution\":\"CB\",\"additionalData\":{\"referencedEntity\":{\"type\":\"CPS_TRANSACTION\",\"id\":\"4b28debf-1335-40a6-bd88-60d6fe554afa\"},\"topUpStatus\":\"NOT_INITIATED\",\"linkedTransactionIds\":[\"4b28debf-1335-40a6-bd88-60d6fe554afa\"],\"provider\":\"EPS\"},\"feeAmount\":{\"amount\":0,\"currency\":\"GBP\",\"currencyExponent\":2},\"initiationInfo\":{\"userId\":\"bc1fdcec-9ee5-4487-9fdc-ec9ee5d4878a\",\"performedOn\":\"2026-11-20T15:21:51.000Z\"}},\"maxNegativeBalanceAmount\":{\"amount\":10000000000,\"currency\":\"GBP\",\"currencyExponent\":2},\"payloadType\":\"application/vnd.tide.process-transaction.v1.0\"}"],
-
-
+ ["767246182","{\"accountId\":\"be6aaa2e-8d3e-450a-9f34-4a05ae0df254\",\"externalTransactionTrackingId\":\"2611251319253868\",\"transactionReference\":\"2611251319253868\",\"creditDebitIndicator\":\"DEBIT\",\"status\":\"DECLINED\",\"bookingDateTime\":\"2026-11-25T13:19:26.000Z\",\"valueDateTime\":\"2026-11-25T13:19:26.000Z\",\"amount\":{\"amount\":3236,\"currency\":\"GBP\",\"currencyExponent\":2},\"proprietaryBankTransactionCode\":{\"code\":\"CARD_TRANSACTION\",\"issuer\":\"TIDE\"},\"sequenceNumber\":1,\"localInstrument\":\"MASTERCARD\",\"merchantDetails\":{\"merchantName\":\"AMAZON.CO.UK           LONDON\",\"merchantCategoryCode\":\"5399\",\"merchantIdentifier\":\"18505-RTM8SIGSSD4N4AY-1N8JjjPpQ35brEX\",\"merchantCountry\":\"GB\"},\"cardInstrument\":{\"authorisationType\":\"ECOMMERCE\",\"identification\":\"559908******4066\",\"cardId\":\"14cbc09f-ce7d-4089-80a6-943bd440d4e5\"},\"supplementaryData\":{\"statusReason\":\"EXTERNAL_ENDPOINT_NOT_REACHABLE\",\"issuerInstitution\":\"CB\",\"additionalData\":{\"referencedEntity\":{\"type\":\"CPS_TRANSACTION\",\"id\":\"f055ea59-c75e-4cf5-a9da-5426e6702dc8\"},\"topUpStatus\":\"NOT_INITIATED\",\"linkedTransactionIds\":[\"f055ea59-c75e-4cf5-a9da-5426e6702dc8\"],\"provider\":\"EPS\"},\"feeAmount\":{\"amount\":0,\"currency\":\"GBP\",\"currencyExponent\":2},\"initiationInfo\":{\"userId\":\"bb199579-d25d-4a3e-9995-79d25d0a3e64\",\"performedOn\":\"2026-11-25T13:19:26.000Z\"}},\"maxNegativeBalanceAmount\":{\"amount\":10000000000,\"currency\":\"GBP\",\"currencyExponent\":2},\"payloadType\":\"application/vnd.tide.process-transaction.v1.0\"}"],
 
 
 ];
@@ -33,8 +25,8 @@ const payloads = [
 
 const refs = [
 
-    "26111814270925608",
-    "2611201521502039",
+    "2611251319253868",
+
 ];
 
 function containsRef(r) {
