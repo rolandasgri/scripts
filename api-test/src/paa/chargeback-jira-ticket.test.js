@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { randomUUID } from 'node:crypto';
 import { optional } from '../lib/env.js';
 import { callApi } from '../lib/http.js';
 
@@ -7,12 +8,13 @@ import { callApi } from '../lib/http.js';
 // WARNING: creates a REAL ticket in the EPS Jira of the target environment.
 
 const payload = () => ({
-  summary: optional('PPA_JIRA_SUMMARY', 'API test chargeback (please ignore)'),
-  description: optional('PPA_JIRA_DESCRIPTION', 'Created by api-test'),
-  ppsAccountNumber: optional('PPA_JIRA_PPS_ACCOUNT_NUMBER', '99112233445599'),
-  customerName: optional('PPA_JIRA_CUSTOMER_NAME', 'Jane Doe'),
-  totalTransactionsWithinClaim: Number(optional('PPA_JIRA_TOTAL_TRANSACTIONS', '2')),
-  totalValueOfClaim: Number(optional('PPA_JIRA_TOTAL_VALUE', '12.50')),
+  chargebackId: optional('PPA_JIRA_CHARGEBACK_ID', randomUUID()),
+  tideAccountId: optional('PPA_JIRA_TIDE_ACCOUNT_ID', 'tide-account-1'),
+  tideCardId: optional('PPA_JIRA_TIDE_CARD_ID', '6a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c31'),
+  transactionId: optional('PPA_JIRA_TRANSACTION_ID', randomUUID()),
+  externalTransactionId: optional('PPA_JIRA_EXTERNAL_TRANSACTION_ID', 'API-TEST-TX-REF-1'),
+  cause: optional('PPA_JIRA_CAUSE', 'This is test, we from Tide are testing automated ticket creation. Disregard and close this ticket please.'),
+  amount: Number(optional('PPA_JIRA_AMOUNT', '12.50')),
   currency: optional('PPA_JIRA_CURRENCY', 'GBP'),
 });
 
