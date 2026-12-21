@@ -22,7 +22,7 @@ describe('paa: POST chargebacks/jira-tickets', () => {
 
   const ctx = {
     baseUrlEnv: 'PAA_BASE_URL',
-    contentType: 'application/json',
+    contentType: 'application/vnd.tide.pps-authorisation-adapter.create-pps-chargeback-jira-ticket+json;version=1',
     auth: 'TIDE',
     userId: optional('TIDE_USER_ID', '12312313'),
     companyId: optional('TIDE_COMPANY_ID', '22233344'),
