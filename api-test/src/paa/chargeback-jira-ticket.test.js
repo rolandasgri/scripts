@@ -10,9 +10,9 @@ import { callApi } from '../lib/http.js';
 const payload = () => ({
   chargebackId: optional('PPA_JIRA_CHARGEBACK_ID', randomUUID()),
   tideAccountId: optional('PPA_JIRA_TIDE_ACCOUNT_ID', 'tide-account-1'),
-  tideCardId: optional('PPA_JIRA_TIDE_CARD_ID', '6a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c31'),
+  tideCardId: optional('PPA_JIRA_TIDE_CARD_ID', '6a9e282a-4e6f-4211-b84e-012c6003663f'),
   transactionId: optional('PPA_JIRA_TRANSACTION_ID', randomUUID()),
-  externalTransactionId: optional('PPA_JIRA_EXTERNAL_TRANSACTION_ID', 'API-TEST-TX-REF-1'),
+  externalTransactionId: optional('PPA_JIRA_EXTERNAL_TRANSACTION_ID', 'API-TEST-TX-REF-2-STG'),
   cause: optional('PPA_JIRA_CAUSE', 'This is test, we from Tide are testing automated ticket creation. Disregard and close this ticket please.'),
   amount: Number(optional('PPA_JIRA_AMOUNT', '12.50')),
   currency: optional('PPA_JIRA_CURRENCY', 'GBP'),
